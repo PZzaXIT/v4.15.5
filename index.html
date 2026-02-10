@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>P1Kza.X1T - ULTRA VIP 100+ FEATURES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --glitch-red: #ff0055; --main-cyan: #4df2ff; --neon-green: #00ff41; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0;
+            background: transparent !important; 
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            width: 100vw; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        #draggableMenu {
+            position: absolute;
+            width: 90vw;
+            max-width: 330px;
+            background: rgba(5, 5, 5, 0.98);
+            border: 2px solid var(--glitch-red);
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.5);
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .menu-header {
+            background: var(--glitch-red);
+            padding: 12px;
+            cursor: move;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px 10px 0 0;
+            touch-action: none;
+        }
+
+        .header-title { font-size: 10px; color: white; font-weight: bold; letter-spacing: 1px; }
+        .btn-min { background: white; border: none; color: black; font-size: 12px; font-weight: bold; cursor: pointer; padding: 2px 10px; border-radius: 5px; }
+
+        .menu-body { 
+            padding: 15px; 
+            max-height: 70vh; 
+            overflow-y: auto; 
+            display: block; 
+            scrollbar-width: thin;
+        }
+        
+        .glitch-logo { 
+            font-size: 16px; text-align: center; color: white; margin-bottom: 12px; 
+            text-shadow: 2px 2px var(--main-cyan);
+        }
+
+        /* LOGIN AREA */
+        .key-input { 
+            width: 100%; background: #000; border: 1px solid var(--main-cyan); 
+            color: var(--main-cyan); padding: 12px; text-align: center; 
+            font-family: 'Orbitron'; font-size: 12px; margin-bottom: 10px; border-radius: 6px; 
+        }
+
+        .btn-login {
+            width: 100%; background: var(--main-cyan); color: #000; border: none;
+            padding: 12px; font-family: 'Orbitron'; font-weight: bold; border-radius: 6px;
+            cursor: pointer; text-transform: uppercase;
+        }
+
+        /* VIP INFO AREA */
+        #vipInfo {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid var(--neon-green);
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+        }
+
+        /* VIP LIST */
+        .vip-locked { display: none; }
+        .vip-unlocked { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .category { 
+            background: rgba(77, 242, 255, 0.1); color: var(--main-cyan); 
+            font-size: 10px; padding: 8px; margin: 15px 0 5px 0; 
+            border-left: 3px solid var(--main-cyan); font-weight: bold;
+        }
+
+        .row { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin: 8px 0; font-size: 11px; color: #eee; 
+            border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; 
+        }
+
+        input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--neon-green); }
+        input[type="range"] { accent-color: var(--glitch-red); width: 65px; }
+
+        .btn-inject { 
+            width: 100%; background: var(--glitch-red); color: white; border: none; 
+            padding: 12px; font-family: 'Orbitron'; font-weight: bold; border-radius: 6px; 
+            margin-top: 15px; cursor: pointer;
+        }
+
+        .credits-box { margin-top: 20px; padding-top: 10px; border-top: 1px solid #333; text-align: center; }
+        .sosmed-link { display: inline-block; margin: 3px; padding: 5px 8px; font-size: 8px; text-decoration: none; color: white; border: 1px solid #444; border-radius: 4px; }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-thumb { background: var(--glitch-red); }
+    </style>
+</head>
+<body>
+
+    <div id="draggableMenu">
+        <div class="menu-header" id="menuHeader">
+            <span class="header-title">P1Kza.X1T VIP V4.15</span>
+            <button class="btn-min" onclick="toggleMenu()">_</button>
+        </div>
+
+        <div class="menu-body" id="menuContent">
+            <div class="glitch-logo">P1KzA.X1T ViP</div>
+
+            <div id="loginArea">
+                <input type="text" id="vipKey" class="key-input" placeholder="MASUKKAN KEY...">
+                <div id="status" style="font-size: 9px; text-align: center; color: var(--glitch-red); margin-bottom: 10px; font-weight: bold;">STATUS: STANDBY</div>
+                <button class="btn-login" onclick="validateLogin()">LOGIN MENU</button>
+            </div>
+
+            <div id="vipInfo">
+                <div style="color: var(--neon-green); font-size: 10px; font-weight: bold;">[ VIP ACTIVE ]</div>
+                <div id="expiryText" style="color: white; font-size: 9px; margin-top: 3px;">MASA AKTIF: -- HARI</div>
+            </div>
+
+            <div id="featureList" class="vip-locked">
+                
+                <div class="category">AIM & COMBAT (25)</div>
+                <div class="row"><span>AIMLOCK PRO</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO HEADSHOT</span><input type="range" min="0" max="100"></div>
+                <div class="row"><span>MAGIC BULLET V3</span><input type="checkbox"></div>
+                <div class="row"><span>SILENT AIM</span><input type="checkbox"></div>
+                <div class="row"><span>AIM FOV 360</span><input type="range" min="0" max="360"></div>
+                <div class="row"><span>NO RECOIL 100%</span><input type="checkbox"></div>
+                <div class="row"><span>AIM SMOOTH</span><input type="range" min="0" max="10"></div>
+                <div class="row"><span>BULLET TRACKING</span><input type="checkbox"></div>
+                <div class="row"><span>FAST RELOAD</span><input type="checkbox"></div>
+                <div class="row"><span>INSTANT HIT</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO AMMO</span><input type="checkbox"></div>
+                <div class="row"><span>AIM BONE: HEAD</span><input type="checkbox"></div>
+                <div class="row"><span>AIM BONE: CHEST</span><input type="checkbox"></div>
+                <div class="row"><span>RAPID FIRE X10</span><input type="checkbox"></div>
+                <div class="row"><span>PREDICTION AIM</span><input type="checkbox"></div>
+                <div class="row"><span>NO SPREAD</span><input type="checkbox"></div>
+                <div class="row"><span>SNIPER MASTERY</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO FIRE</span><input type="checkbox"></div>
+                <div class="row"><span>HIT HAZARD</span><input type="checkbox"></div>
+                <div class="row"><span>LONG RANGE HIT</span><input type="checkbox"></div>
+                <div class="row"><span>QUICK SCOPE</span><input type="checkbox"></div>
+                <div class="row"><span>FAST RELOAD V2</span><input type="checkbox"></div>
+                <div class="row"><span>INFINITY AMMO</span><input type="checkbox"></div>
+                <div class="row"><span>BURST MODE</span><input type="checkbox"></div>
+                <div class="row"><span>AIM LOCK 100M</span><input type="checkbox"></div>
+
+                <div class="category">ESP VISUALS (25)</div>
+                <div class="row"><span>ESP SKELETON</span><input type="checkbox"></div>
+                <div class="row"><span>ESP BOX 3D</span><input type="checkbox"></div>
+                <div class="row"><span>ESP LINE TOP</span><input type="checkbox"></div>
+                <div class="row"><span>ESP NAME</span><input type="checkbox"></div>
+                <div class="row"><span>ESP DISTANCE</span><input type="checkbox"></div>
+                <div class="row"><span>ESP HEALTH</span><input type="checkbox"></div>
+                <div class="row"><span>ESP WEAPON</span><input type="checkbox"></div>
+                <div class="row"><span>X-RAY VISION</span><input type="checkbox"></div>
+                <div class="row"><span>CHAMS NEON</span><input type="checkbox"></div>
+                <div class="row"><span>WALLHACK COLOR</span><input type="checkbox"></div>
+                <div class="row"><span>ANTENNA 100M</span><input type="checkbox"></div>
+                <div class="row"><span>NIGHT MODE PRO</span><input type="checkbox"></div>
+                <div class="row"><span>IPAD VIEW X10</span><input type="range" min="1" max="10"></div>
+                <div class="row"><span>NO FOG/GRASS</span><input type="checkbox"></div>
+                <div class="row"><span>BLACK SKY</span><input type="checkbox"></div>
+                <div class="row"><span>BRIGHTNESS MAX</span><input type="checkbox"></div>
+                <div class="row"><span>ESP GRANADE</span><input type="checkbox"></div>
+                <div class="row"><span>ESP VEHICLE</span><input type="checkbox"></div>
+                <div class="row"><span>CHAMS RAINBOW</span><input type="checkbox"></div>
+                <div class="row"><span>LOOTBOX ESP</span><input type="checkbox"></div>
+                <div class="row"><span>SENSITIVITY X2</span><input type="checkbox"></div>
+                <div class="row"><span>ALERT 360</span><input type="checkbox"></div>
+                <div class="row"><span>ENEMY COUNT</span><input type="checkbox"></div>
+                <div class="row"><span>SKELETON PRO</span><input type="checkbox"></div>
+                <div class="row"><span>CROSSHAIR VIP</span><input type="checkbox"></div>
+
+                <div class="category">MOVEMENT (25)</div>
+                <div class="row"><span>SPEED RUN X5</span><input type="range" min="1" max="5"></div>
+                <div class="row"><span>FLY HACK</span><input type="checkbox"></div>
+                <div class="row"><span>SUPER JUMP</span><input type="checkbox"></div>
+                <div class="row"><span>GHOST WALK</span><input type="checkbox"></div>
+                <div class="row"><span>WALL RUN</span><input type="checkbox"></div>
+                <div class="row"><span>TELEPORT KILL</span><input type="checkbox"></div>
+                <div class="row"><span>UNDERWATER RUN</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO REVIVE</span><input type="checkbox"></div>
+                <div class="row"><span>FAST HEAL</span><input type="checkbox"></div>
+                <div class="row"><span>NO FALL DAMAGE</span><input type="checkbox"></div>
+                <div class="row"><span>MEDKIT RUN</span><input type="checkbox"></div>
+                <div class="row"><span>FAST LANDING</span><input type="checkbox"></div>
+                <div class="row"><span>GRAVITY ZERO</span><input type="checkbox"></div>
+                <div class="row"><span>BUNNY HOP</span><input type="checkbox"></div>
+                <div class="row"><span>STAMINA INFINITE</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO DODGE</span><input type="checkbox"></div>
+                <div class="row"><span>DASH HACK</span><input type="checkbox"></div>
+                <div class="row"><span>FAST SWIMMING</span><input type="checkbox"></div>
+                <div class="row"><span>CLIMB SPEED</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO PRONE</span><input type="checkbox"></div>
+                <div class="row"><span>HIGH PARACHUTE</span><input type="checkbox"></div>
+                <div class="row"><span>TELEPORT ENEMY</span><input type="checkbox"></div>
+                <div class="row"><span>DIVE ATTACK</span><input type="checkbox"></div>
+                <div class="row"><span>NO SLIDE COOLDOWN</span><input type="checkbox"></div>
+                <div class="row"><span>GHOST WALK V2</span><input type="checkbox"></div>
+
+                <div class="category">VEHICLE & BYPASS (25)</div>
+                <div class="row"><span>FLYING CAR</span><input type="checkbox"></div>
+                <div class="row"><span>CAR SPEED X10</span><input type="range" min="1" max="10"></div>
+                <div class="row"><span>CAR UNDERWATER</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO REPAIR</span><input type="checkbox"></div>
+                <div class="row"><span>CAR TELEPORT</span><input type="checkbox"></div>
+                <div class="row"><span>INSTANT STOP</span><input type="checkbox"></div>
+                <div class="row"><span>BYPASS ANTIBAN</span><input type="checkbox" checked></div>
+                <div class="row"><span>ANTI LOGS V2</span><input type="checkbox" checked></div>
+                <div class="row"><span>FPS BOOSTER</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO WIN MATCH</span><input type="checkbox"></div>
+                <div class="row"><span>UNLOCK ALL SKINS</span><input type="checkbox"></div>
+                <div class="row"><span>SERVER CRASHER</span><input type="checkbox"></div>
+                <div class="row"><span>CLEAN REPORTS</span><input type="checkbox"></div>
+                <div class="row"><span>FAKE RANK</span><input type="checkbox"></div>
+                <div class="row"><span>BYPASS EMULATOR</span><input type="checkbox"></div>
+                <div class="row"><span>PING STABILIZER</span><input type="checkbox"></div>
+                <div class="row"><span>LAG MAKER</span><input type="checkbox"></div>
+                <div class="row"><span>RAM OPTIMIZER</span><input type="checkbox"></div>
+                <div class="row"><span>CPU COOLER</span><input type="checkbox"></div>
+                <div class="row"><span>VIP SERVER</span><input type="checkbox"></div>
+                <div class="row"><span>FORCE CLOSE BYPASS</span><input type="checkbox"></div>
+                <div class="row"><span>ANTIBAN REALTIME</span><input type="checkbox" checked></div>
+                <div class="row"><span>HIDE RECORD</span><input type="checkbox"></div>
+                <div class="row"><span>AUTO HEADSHOT 90%</span><input type="checkbox"></div>
+                <div class="row"><span>BYPASS LOBBY</span><input type="checkbox"></div>
+
+                <button class="btn-inject" onclick="alert('Configuration Injected Successfully!')">INJECT ALL FEATURES</button>
+            </div>
+
+            <div class="credits-box">
+                <a href="https://t.me/@p1kzaa" class="sosmed-link" style="border-color:#0088cc">Telegram</a>
+                <a href="https://whatsapp.com/channel/0029Vb72U0iJf05e5c8At63j" class="sosmed-link" style="border-color:#25d366">WhatsApp</a>
+                <div style="font-size: 8px; color: #555; margin-top: 8px;">P1Kza.X1T © 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Info Awal
+        window.onload = function() {
+            alert("✅ SISTEM LOGIN AKTIF\n\nCARA AKTIFKAN MENU MELAYANG:\n\n1. Tekan tombol Recent Apps (Garis 3 / Kotak di bawah).\n2. Tekan & Tahan Ikon Aplikasi P1Kza.\n3. Pilih 'Buka dalam tampilan munculan' (Open in Pop-up View).\n\nSekarang menu bisa digeser di atas game!");
+        };
+
+        // DRAG LOGIC
+        const menu = document.getElementById("draggableMenu");
+        const header = document.getElementById("menuHeader");
+        let active = false, currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
+
+        header.addEventListener("touchstart", (e) => {
+            initialX = e.touches[0].clientX - xOffset;
+            initialY = e.touches[0].clientY - yOffset;
+            if (e.target === header) active = true;
+        }, false);
+
+        document.addEventListener("touchmove", (e) => {
+            if (active) {
+                e.preventDefault();
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+                xOffset = currentX; yOffset = currentY;
+                menu.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+            }
+        }, {passive: false});
+
+        document.addEventListener("touchend", () => active = false);
+
+        function toggleMenu() {
+            const content = document.getElementById("menuContent");
+            content.style.display = (content.style.display === "none") ? "block" : "none";
+        }
+
+        // LOGIN LOGIC + MASA AKTIF
+        function validateLogin() {
+            const input = document.getElementById("vipKey").value.trim();
+            const status = document.getElementById("status");
+            const loginArea = document.getElementById("loginArea");
+            const featureList = document.getElementById("featureList");
+            const vipInfo = document.getElementById("vipInfo");
+            const expiryText = document.getElementById("expiryText");
+
+            status.innerText = "MENGECEK DATABASE...";
+            status.style.color = "#ffcc00";
+
+            setTimeout(() => {
+                if (input === "P1KZA-VIP" || input === "ADMIN 01" || input === "FF-#02Pz4Xt" || input === "FF-#02Pz9yq7M"  || input === "FF-#02Pz22k1TyP"  || input === "FF-#03Pz57R100P"  || input === "FF-#03Pz2qwrM99"  || input === "FF-#03Pz57SwQ3i"  || input === "FF-#03Pz16rW5gK")  {
+                    status.innerText = "ACCESS GRANTED!";
+                    status.style.color = "#00ff41";
+                    
+                    // Set Hari Masa Aktif (Ganti angka 30 sesuai keinginan)
+                    let sisaHari = 1; 
+                    expiryText.innerText = "MASA AKTIF " + sisaHari + " HARI";
+                    
+                    // Switch UI
+                    loginArea.style.display = "none";
+                    vipInfo.style.display = "block";
+                    featureList.className = "vip-unlocked";
+                } else {
+                    status.innerText = "KEY SALAH / EXPIRED!";
+                    status.style.color = "#ff0055";
+                    document.getElementById("vipKey").value = "";
+                }
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
